@@ -6,33 +6,59 @@
 
 **AudioExample** is a sample audio repository prepared for the **Audio** module from **WnG_Tools**.
 
-It is meant to show how the Audio app works with an external set of sound files and a prepared `AudioManifest.xlsx` file.
+It is meant to show how the Audio app works with external sets of sound files and a prepared `AudioManifest.xlsx` file.
 
 Main Audio app:
 
-`https://cutelittlegoat.github.io/WnG_Tools/Audio/index.html?admin=1`
+https://cutelittlegoat.github.io/WnG_Tools/Audio/index.html?admin=1
 
 ## What this repository contains
 
-This repository contains example audio files and an example manifest for testing and demonstrating the Audio module.
+This repository contains example audio files and a manifest for testing and demonstrating the Audio module.
 
-The sample files come from:
+The audio files are organized into separate directories according to their sources.
 
-`https://sounds.spriters-resource.com/pc_computer/warhammer40000boltgun/`
+### Audio sources
+
+| Directory | Source |
+|---|---|
+| `WH40k_Boltgun` | The Sounds Resource — Warhammer 40,000: Boltgun |
+| `Steam_stevencortez` | Steam Community — Workshop |
+
+#### WH40k_Boltgun
+
+Audio files obtained from The Sounds Resource — Warhammer 40,000: Boltgun — PC / Computer.
 
 Source page:
 
-**The Sounds Resource — Warhammer 40,000: Boltgun — PC / Computer**
+https://sounds.spriters-resource.com/pc_computer/warhammer40000boltgun/
 
-The files are used here only as example/demo material for showing how the application loads, filters, groups, and plays sounds.
+#### Steam_stevencortez
+
+Audio files obtained from a Steam Community Workshop publication.
+
+Source page:
+
+https://steamcommunity.com/sharedfiles/filedetails/?id=2932499382
+
+The files are included as example/demo material for showing how the application loads, filters, groups, and plays sounds.
+
+## Repository structure
+
+- `WH40k_Boltgun/` — audio files from Warhammer 40,000: Boltgun.
+- `Steam_stevencortez/` — audio files obtained from Steam Community Workshop.
+- `AudioManifest.xlsx` — manifest containing audio file metadata.
+- `Readme.md` — repository documentation and user instructions.
+
+Each audio directory may contain multiple nested subdirectories used to organize sound effects into categories and groups.
 
 ## How to open the Audio module
 
-- Admin view:  
-  `https://cutelittlegoat.github.io/WnG_Tools/Audio/index.html?admin=1`
+- **Admin view:**  
+  https://cutelittlegoat.github.io/WnG_Tools/Audio/index.html?admin=1
 
-- User view:  
-  `https://cutelittlegoat.github.io/WnG_Tools/Audio/index.html`
+- **User view:**  
+  https://cutelittlegoat.github.io/WnG_Tools/Audio/index.html
 
 The admin view lets you load the manifest, browse sound effects, create favorite lists, rename visible samples with aliases, and prepare the main user view.
 
@@ -44,13 +70,19 @@ The Audio app reads data from:
 
 `AudioManifest.xlsx`
 
-The manifest should contain these columns:
+The manifest should contain the following columns:
 
-- `NazwaSampla` – display name of the sound sample.
-- `NazwaPliku` – exact audio filename.
-- `LinkDoFolderu` – folder URL/path where the audio file is located.
+| Column | Description |
+|---|---|
+| `NazwaSampla` | Display name of the sound sample. |
+| `NazwaPliku` | Exact audio filename, including its extension. |
+| `LinkDoFolderu` | Folder URL or path where the audio file is located. |
 
 The app combines `LinkDoFolderu` and `NazwaPliku` to build the final audio file path.
+
+Only audio files included in the manifest are available through the application.
+
+Adding new audio files to the repository requires updating the manifest accordingly.
 
 ## Folder and tag behavior
 
@@ -74,7 +106,7 @@ Example:
 - `Explosion 2`
 - `Explosion 3`
 
-may be displayed as one grouped entry with several possible variants.
+These samples may be displayed as one grouped entry with several possible variants.
 
 When played, the app can choose one of the available variants.
 
@@ -92,7 +124,7 @@ When played, the app can choose one of the available variants.
 
 ## Example use
 
-This repository is intended as a practical example for people who want to prepare their own audio set.
+This repository is intended as a practical example for people who want to prepare their own audio sets.
 
 You can copy the structure, replace the example files with your own audio files, and prepare your own `AudioManifest.xlsx`.
 
@@ -101,26 +133,42 @@ Recommended workflow:
 1. Create folders for your sound categories.
 2. Put audio files into those folders.
 3. Add every sound to `AudioManifest.xlsx`.
-4. Make sure every row has:
+4. Make sure every row contains:
    - sample name,
    - filename,
    - folder path or URL.
 5. Open the Audio app and load the manifest.
 6. Check whether all sounds play correctly.
 
+## Adding new audio collections
+
+Additional audio collections can be added to the repository as separate directories.
+
+When adding a new collection:
+
+1. Create a dedicated directory for the collection.
+2. Preserve or organize its internal folder structure.
+3. Upload the audio files.
+4. Add the corresponding entries to `AudioManifest.xlsx`.
+5. Document the original source in the **Audio sources** section of this README.
+6. Verify all filenames and folder URLs.
+7. Test audio playback in the application.
+
 ## Important rights notice
 
-The example audio files are not original assets of this repository.
+The example audio files are not original assets created by the author of this repository.
 
-They were downloaded from The Sounds Resource page listed above and are included only to demonstrate application behavior.
+They were obtained from the external sources listed in the **Audio sources** section and are included for demonstration purposes.
 
 This repository does not grant any rights, licenses, or permissions to the original audio assets.
 
-All rights to the original game audio, names, brands, and related intellectual property remain with their respective owners.
+All rights to the original audio files, music, sound effects, game assets, names, brands, and related intellectual property remain with their respective copyright holders.
 
-Do not treat these files as free, public-domain, or commercially reusable assets.
+The availability of these files in this repository does not mean that they are public-domain, freely redistributable, or commercially reusable assets.
 
-Before using, redistributing, modifying, or publishing any audio files, check the source website rules and the rights of the original copyright holders.
+Attribution and non-commercial use do not replace any permissions required from the original copyright holders.
+
+Before using, redistributing, modifying, or publishing any audio files, check the original source, its applicable terms of use, and the rights of the respective copyright holders.
 
 ## Replacing the example files
 
@@ -136,19 +184,25 @@ After replacing files:
 
 ## Notes for maintainers
 
-This repository is only an example data source for the Audio module.
+This repository is an example data source for the Audio module.
 
 The actual application code lives in:
 
 `WnG_Tools/Audio/`
 
-The sample repository should stay simple and focused on:
+Main project repository:
 
-- example audio files,
-- folder structure,
+https://github.com/CuteLittleGoat/WnG_Tools
+
+The sample repository should remain focused on:
+
+- example audio collections,
+- organized folder structures,
 - `AudioManifest.xlsx`,
+- documentation of audio sources,
 - this README file.
 
+---
 
 # 🇵🇱 Instrukcja dla użytkownika (PL)
 
@@ -156,35 +210,61 @@ The sample repository should stay simple and focused on:
 
 **AudioExample** to przykładowe repozytorium audio przygotowane dla modułu **Audio** z projektu **WnG_Tools**.
 
-Repozytorium ma pokazać, jak aplikacja Audio działa z zewnętrznym zestawem plików dźwiękowych oraz przygotowanym plikiem `AudioManifest.xlsx`.
+Repozytorium ma pokazać, jak aplikacja Audio działa z zewnętrznymi zestawami plików dźwiękowych oraz przygotowanym plikiem `AudioManifest.xlsx`.
 
 Główna aplikacja Audio:
 
-`https://cutelittlegoat.github.io/WnG_Tools/Audio/index.html?admin=1`
+https://cutelittlegoat.github.io/WnG_Tools/Audio/index.html?admin=1
 
 ## Co zawiera to repozytorium
 
-Repozytorium zawiera przykładowe pliki audio oraz przykładowy manifest do testowania i prezentowania działania modułu Audio.
+Repozytorium zawiera przykładowe pliki audio oraz manifest do testowania i prezentowania działania modułu Audio.
 
-Pliki przykładowe pochodzą ze strony:
+Pliki dźwiękowe zostały uporządkowane w osobnych katalogach według źródeł ich pochodzenia.
 
-`https://sounds.spriters-resource.com/pc_computer/warhammer40000boltgun/`
+### Źródła plików dźwiękowych
+
+| Katalog | Źródło |
+|---|---|
+| `WH40k_Boltgun` | The Sounds Resource — Warhammer 40,000: Boltgun |
+| `Steam_stevencortez` | Steam Community — Warsztat Steam |
+
+#### WH40k_Boltgun
+
+Pliki dźwiękowe pozyskane ze strony The Sounds Resource — Warhammer 40,000: Boltgun — PC / Computer.
 
 Strona źródłowa:
 
-**The Sounds Resource — Warhammer 40,000: Boltgun — PC / Computer**
+https://sounds.spriters-resource.com/pc_computer/warhammer40000boltgun/
 
-Pliki są użyte tutaj wyłącznie jako materiał przykładowy/demo, żeby pokazać, jak aplikacja ładuje, filtruje, grupuje i odtwarza dźwięki.
+#### Steam_stevencortez
+
+Pliki dźwiękowe pozyskane z publikacji udostępnionej w Warsztacie Społeczności Steam.
+
+Strona źródłowa:
+
+https://steamcommunity.com/sharedfiles/filedetails/?id=2932499382
+
+Pliki zostały zamieszczone jako materiał przykładowy i demonstracyjny, pokazujący, jak aplikacja ładuje, filtruje, grupuje i odtwarza dźwięki.
+
+## Struktura repozytorium
+
+- `WH40k_Boltgun/` — pliki dźwiękowe z gry Warhammer 40,000: Boltgun.
+- `Steam_stevencortez/` — pliki dźwiękowe pozyskane z Warsztatu Społeczności Steam.
+- `AudioManifest.xlsx` — manifest zawierający metadane plików dźwiękowych.
+- `Readme.md` — dokumentacja repozytorium i instrukcja użytkownika.
+
+Każdy katalog audio może zawierać wiele zagnieżdżonych podkatalogów służących do organizowania efektów dźwiękowych według kategorii i grup.
 
 ## Jak otworzyć moduł Audio
 
-- Widok admina:  
-  `https://cutelittlegoat.github.io/WnG_Tools/Audio/index.html?admin=1`
+- **Widok administratora:**  
+  https://cutelittlegoat.github.io/WnG_Tools/Audio/index.html?admin=1
 
-- Widok użytkownika:  
-  `https://cutelittlegoat.github.io/WnG_Tools/Audio/index.html`
+- **Widok użytkownika:**  
+  https://cutelittlegoat.github.io/WnG_Tools/Audio/index.html
 
-Widok admina pozwala wczytać manifest, przeglądać efekty dźwiękowe, tworzyć listy ulubionych, nadawać aliasy widocznym próbkom i przygotować główny widok użytkownika.
+Widok administratora pozwala wczytać manifest, przeglądać efekty dźwiękowe, tworzyć listy ulubionych, nadawać aliasy widocznym próbkom i przygotować główny widok użytkownika.
 
 Widok użytkownika służy do odtwarzania wcześniej przygotowanych dźwięków podczas sesji.
 
@@ -196,11 +276,17 @@ Aplikacja Audio czyta dane z pliku:
 
 Manifest powinien zawierać następujące kolumny:
 
-- `NazwaSampla` – nazwa próbki dźwięku widoczna w aplikacji.
-- `NazwaPliku` – dokładna nazwa pliku audio.
-- `LinkDoFolderu` – adres lub ścieżka folderu, w którym znajduje się plik audio.
+| Kolumna | Opis |
+|---|---|
+| `NazwaSampla` | Nazwa próbki dźwięku widoczna w aplikacji. |
+| `NazwaPliku` | Dokładna nazwa pliku audio wraz z rozszerzeniem. |
+| `LinkDoFolderu` | Adres URL lub ścieżka folderu, w którym znajduje się plik audio. |
 
 Aplikacja łączy `LinkDoFolderu` i `NazwaPliku`, żeby zbudować końcową ścieżkę do pliku audio.
+
+W aplikacji dostępne są wyłącznie pliki dźwiękowe uwzględnione w manifeście.
+
+Dodanie nowych plików audio do repozytorium wymaga odpowiedniej aktualizacji manifestu.
 
 ## Foldery i tagi
 
@@ -210,7 +296,7 @@ Oznacza to, że struktura folderów taka jak:
 
 `Sound Effects / Weapons / Bolter`
 
-może stać się widoczną hierarchią tagów w panelu admina.
+może stać się widoczną hierarchią tagów w panelu administratora.
 
 Filtry tagów pomagają zawęzić długą listę dźwięków według kategorii.
 
@@ -224,25 +310,25 @@ Przykład:
 - `Explosion 2`
 - `Explosion 3`
 
-mogą zostać pokazane jako jedna pozycja z kilkoma wariantami.
+Próbki mogą zostać pokazane jako jedna pozycja z kilkoma wariantami.
 
 Przy odtwarzaniu aplikacja może wybrać jeden z dostępnych wariantów.
 
 ## Jak pracować krok po kroku
 
-1. Otwórz aplikację Audio w trybie admina.
+1. Otwórz aplikację Audio w trybie administratora.
 2. Kliknij **Wczytaj manifest**.
 3. Aplikacja odczyta `AudioManifest.xlsx`.
 4. Przejrzyj załadowaną listę dźwięków.
 5. Użyj wyszukiwarki i filtrów tagów, żeby znaleźć potrzebne dźwięki.
-6. Odtwarzaj próbki bezpośrednio z panelu admina.
+6. Odtwarzaj próbki bezpośrednio z panelu administratora.
 7. Opcjonalnie wpisz aliasy, żeby nazwy były czytelniejsze.
 8. Dodaj wybrane dźwięki do **Widoku Głównego** albo do własnych list ulubionych.
 9. Otwórz widok użytkownika, żeby odtwarzać przygotowane dźwięki podczas sesji.
 
 ## Przykładowe użycie
 
-To repozytorium ma być praktycznym przykładem dla osób, które chcą przygotować własny zestaw audio.
+To repozytorium ma być praktycznym przykładem dla osób, które chcą przygotować własne zestawy audio.
 
 Możesz skopiować strukturę, zastąpić przykładowe pliki własnymi dźwiękami i przygotować własny plik `AudioManifest.xlsx`.
 
@@ -258,19 +344,35 @@ Zalecany sposób pracy:
 5. Otwórz aplikację Audio i wczytaj manifest.
 6. Sprawdź, czy wszystkie dźwięki odtwarzają się poprawnie.
 
-## Ważna informacja o prawach
+## Dodawanie nowych kolekcji audio
 
-Przykładowe pliki audio nie są oryginalnymi zasobami tego repozytorium.
+Kolejne kolekcje plików dźwiękowych mogą być dodawane do repozytorium jako osobne katalogi.
 
-Zostały pobrane ze wskazanej wyżej strony The Sounds Resource i są użyte wyłącznie do pokazania działania aplikacji.
+Podczas dodawania nowej kolekcji:
 
-To repozytorium nie udziela żadnych praw, licencji ani pozwoleń dotyczących oryginalnych plików audio.
+1. Utwórz osobny katalog dla kolekcji.
+2. Zachowaj lub uporządkuj jej wewnętrzną strukturę folderów.
+3. Prześlij pliki dźwiękowe.
+4. Dodaj odpowiednie wpisy do `AudioManifest.xlsx`.
+5. Udokumentuj oryginalne źródło plików w sekcji **Źródła plików dźwiękowych** niniejszego README.
+6. Zweryfikuj wszystkie nazwy plików i adresy katalogów.
+7. Przetestuj odtwarzanie dźwięków w aplikacji.
 
-Wszystkie prawa do oryginalnych dźwięków z gry, nazw, marek i powiązanej własności intelektualnej pozostają przy ich właścicielach.
+## Ważna informacja o prawach autorskich
 
-Nie traktuj tych plików jako darmowych, public-domain ani przeznaczonych do użycia komercyjnego.
+Przykładowe pliki audio nie są oryginalnymi zasobami stworzonymi przez autora tego repozytorium.
 
-Przed użyciem, dalszym udostępnianiem, modyfikowaniem albo publikowaniem plików audio sprawdź zasady strony źródłowej oraz prawa pierwotnych właścicieli.
+Zostały pozyskane z zewnętrznych źródeł wymienionych w sekcji **Źródła plików dźwiękowych** i zamieszczone w celach demonstracyjnych.
+
+To repozytorium nie udziela żadnych praw, licencji ani pozwoleń dotyczących oryginalnych zasobów audio.
+
+Wszystkie prawa do oryginalnych plików dźwiękowych, muzyki, efektów dźwiękowych, zasobów gier, nazw, marek i powiązanej własności intelektualnej pozostają przy ich odpowiednich właścicielach.
+
+Dostępność plików w tym repozytorium nie oznacza, że znajdują się one w domenie publicznej, mogą być swobodnie rozpowszechniane lub wykorzystywane komercyjnie.
+
+Wskazanie źródła oraz niekomercyjny charakter wykorzystania nie zastępują wymaganych zgód właścicieli praw autorskich.
+
+Przed użyciem, dalszym udostępnianiem, modyfikowaniem albo publikowaniem plików audio należy sprawdzić oryginalne źródło, obowiązujące warunki korzystania z niego oraz prawa odpowiednich właścicieli praw autorskich.
 
 ## Podmiana przykładowych plików
 
@@ -282,19 +384,24 @@ Po podmianie plików:
 2. Sprawdź wszystkie nazwy plików.
 3. Sprawdź wszystkie linki do folderów.
 4. Wczytaj manifest w aplikacji Audio.
-5. Przetestuj odtwarzanie w widoku admina i użytkownika.
+5. Przetestuj odtwarzanie w widoku administratora i użytkownika.
 
 ## Uwagi dla opiekunów repozytorium
 
-To repozytorium jest wyłącznie przykładowym źródłem danych dla modułu Audio.
+To repozytorium jest przykładowym źródłem danych dla modułu Audio.
 
 Właściwy kod aplikacji znajduje się w:
 
 `WnG_Tools/Audio/`
 
-Repozytorium przykładowe powinno pozostać proste i skupione na:
+Repozytorium głównego projektu:
 
-- przykładowych plikach audio,
-- strukturze folderów,
+https://github.com/CuteLittleGoat/WnG_Tools
+
+Repozytorium przykładowe powinno pozostać skupione na:
+
+- przykładowych kolekcjach plików audio,
+- uporządkowanej strukturze katalogów,
 - pliku `AudioManifest.xlsx`,
-- tym pliku README.
+- dokumentacji źródeł plików dźwiękowych,
+- niniejszym pliku README.
